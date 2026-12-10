@@ -4,14 +4,20 @@
 # and the runtime reaches each at http://localhost:8652/<prefix>/run.
 #   /frontend-tools  frontend_tools_agent.py (Frontend Tools page)
 #   /state-io        state_io_agent.py (State Inputs and Outputs page)
+#   /shared-state    shared_state_agent.py (Shared State page)
+#   /tool-rendering  tool_rendering_agent.py (Tool Rendering page, "The backend tool definition")
 from fastapi import FastAPI
 
 import frontend_tools_agent
+import shared_state_agent
 import state_io_agent
+import tool_rendering_agent
 
 app = FastAPI(title="LlamaIndex page agents (harness)")
 app.include_router(frontend_tools_agent.agentic_chat_router, prefix="/frontend-tools")
 app.include_router(state_io_agent.agentic_chat_router, prefix="/state-io")
+app.include_router(shared_state_agent.shared_state_read_write_router, prefix="/shared-state")
+app.include_router(tool_rendering_agent.agentic_chat_router, prefix="/tool-rendering")
 
 
 @app.get("/health")  # ADDED: readiness check for start-all.sh / CI

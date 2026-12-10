@@ -240,4 +240,4 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-llamaindex-react (`llamaindex/react`) | 3400 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8650 | quickstart agent (backend/main.py; doc: 8000) |
 |  | 8651 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
-|  | 8652 | page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io) |
+|  | 8652 | page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering) |

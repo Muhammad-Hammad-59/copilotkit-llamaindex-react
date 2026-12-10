@@ -113,7 +113,7 @@ export const PAGES_A = [
   {
     id: 'prebuilt-components-copilot-threads-drawer', name: "Prebuilt Components - Threads Drawer", videoName: 'ThreadsDrawer',
     docPath: 'prebuilt-components/copilot-threads-drawer', route: 'threads-drawer',
-    ideFile: 'frontend/app/threads-drawer/page.tsx', startLine: 1, endLine: 22,
+    ideFile: 'frontend/app/threads-drawer/page.tsx', startLine: 1, endLine: 21,
     prompt: "Say hi in five words.",
   },
   {

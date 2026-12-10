@@ -8,7 +8,7 @@ QA harness for https://docs.copilotkit.ai/llamaindex. Every reachable doc page h
 backend/            LlamaIndex agents over AG-UI (FastAPI, uv)
   main.py           quickstart agent, port 8650 (doc: 8000)
   showcase/         Code-tab agents: the CopilotKit showcase's integrations/llamaindex agents, verbatim (port 8651)
-  pages/            agents the guide pages' own prose gives (port 8652: /frontend-tools, /state-io)
+  pages/            agents the guide pages' own prose gives (port 8652: /frontend-tools, /state-io, /shared-state, /tool-rendering)
 frontend/           Next.js app (3400), one route per doc page; Copilot Runtime at /api/copilotkit*
   harness/agents.ts agent names the guide pages use but no doc step registers
 autorecorder/       clip recorder (config/pages*.ts, actions/); films only ✅ pages

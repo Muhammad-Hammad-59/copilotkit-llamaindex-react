@@ -22,7 +22,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **3400**: frontend (Next.js; Copilot Runtime at /api/copilotkit)
   - **8650**: quickstart agent (backend/main.py; doc: 8000)
   - **8651**: showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL)
-  - **8652**: page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io)
+  - **8652**: page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Built from the openai-agents-python/react reference; the agent backend is Python LlamaIndex (`llama-index` + `llama-index-protocols-ag-ui`, FastAPI), started with `uv run`.
 - `backend/showcase/` is the CopilotKit showcase's `integrations/llamaindex/src` agents + `integrations/_shared` + `shared/python/tools`, copied verbatim (the Code tabs' source); the demo routes are its `src/app/demos`.

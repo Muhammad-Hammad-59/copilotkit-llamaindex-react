@@ -26,11 +26,12 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "agentic-chat-reasoning": showcase("/reasoning"), // custom-look-and-feel/reasoning-messages (reasoning-custom)
   "reasoning-default-render": showcase("/reasoning"), // generative-ui/reasoning (reasoning-default)
   "gen-ui-tool-based": showcase("/gen-ui-tool-based"), // generative-ui/tool-based
-  "shared-state-read-write": showcase("/shared-state-read-write"), // shared-state
   "hitl-in-chat": showcase("/hitl-in-chat"), // human-in-the-loop
   subagents: showcase("/subagents"), // multi-agent/subagents
   // Agents the pages' own prose gives (backend/pages/server.py)
   frontend_tools: new HttpAgent({ url: `${PAGES}/frontend-tools/run` }), // frontend-tools (the page's agent.py)
+  "shared-state-read-write": new HttpAgent({ url: `${PAGES}/shared-state/run` }), // shared-state (the page's two agent blocks)
+  tool_rendering: new HttpAgent({ url: `${PAGES}/tool-rendering/run` }), // generative-ui/tool-rendering (the page's agent.py)
   // Pages that show no agent
   "my-agent": showcase("/multimodal"), // multimodal-attachments: never registered by the page; the showcase's vision agent
   programmatic_control: new HttpAgent({ url: QUICKSTART }), // programmatic-control (AgentTrigger's agentId; the page shows no agent)

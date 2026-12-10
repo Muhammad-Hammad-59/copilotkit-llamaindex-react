@@ -6,7 +6,7 @@ export const PAGES_C = [
   {
     id: 'shared-state', name: "Shared State - read and write", videoName: 'SharedState',
     docPath: 'shared-state', route: 'shared-state-read-write',
-    ideFile: 'backend/showcase/agents/shared_state_read_write_agent.py', startLine: 1, endLine: 98,
+    ideFile: 'backend/pages/shared_state_agent.py', startLine: 1, endLine: 66,
     extraTabs: [
       { filePath: 'frontend/app/shared-state-read-write/page.tsx', startLine: 40, endLine: 97 },
     ],
@@ -51,7 +51,7 @@ export const PAGES_C = [
   {
     id: 'webmcp', name: "Browser Agents - WebMCP", videoName: 'WebMCP',
     docPath: 'webmcp', route: 'webmcp',
-    ideFile: 'frontend/app/webmcp/OrderSearch.tsx', startLine: 1, endLine: 35,
+    ideFile: 'frontend/app/webmcp/OrderSearch.tsx', startLine: 1, endLine: 31,
     prompt: "Which of my orders are shipped?",
   },
   {
@@ -78,5 +78,16 @@ export const PAGES_C = [
     ],
     prompt: "Write a short blog post about why cats are great.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
+  },
+  {
+    id: 'tool-rendering-docs', name: "Generative UI - Tool Rendering (the page's own example)", videoName: 'ToolRenderingDocs',
+    docPath: 'generative-ui/tool-rendering', route: 'tool-rendering-docs',
+    ideFile: 'frontend/app/tool-renderers.tsx', startLine: 1, endLine: 68,
+    extraTabs: [
+      { filePath: 'frontend/app/tool-rendering-docs/page.tsx', startLine: 1, endLine: 14 },
+      { filePath: 'frontend/components/weather-card.tsx', startLine: 1, endLine: 45 },
+      { filePath: 'backend/pages/tool_rendering_agent.py', startLine: 1, endLine: 15 },
+    ],
+    prompt: "What's the weather in San Francisco?",
   },
 ];
