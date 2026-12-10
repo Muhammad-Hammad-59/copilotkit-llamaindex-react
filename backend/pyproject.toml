@@ -1,0 +1,20 @@
+[project]
+name = "my-agent"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+# Doc (quickstart, "Use an existing agent"):
+#   uv add llama-index llama-index-llms-openai-like llama-index-protocols-ag-ui fastapi uvicorn
+dependencies = [
+    "llama-index",
+    "llama-index-llms-openai-like",
+    "llama-index-protocols-ag-ui",
+    "fastapi",
+    "uvicorn",
+    # ADDED: what the guide pages' Code-tab agents (backend/showcase, the CopilotKit showcase's
+    # integrations/llamaindex) import beyond the quickstart set (its requirements.txt).
+    "llama-index-llms-openai",
+    "jsonpatch",
+    "python-dotenv",
+    # ADDED: the showcase requirements.txt caps it (opentelemetry-api 1.46 breaks fastapi >=0.163 telemetry).
+    "opentelemetry-api<1.46",
+]
