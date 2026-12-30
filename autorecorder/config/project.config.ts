@@ -87,13 +87,13 @@ export const PROJECT: ProjectConfig = {
 
   docBaseUrl: 'https://docs.copilotkit.ai/llamaindex',
 
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3400',
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:8650',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3440',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:8790',
   // The quickstart main.py serves GET /health.
   backendHealthPath: '/health',
 
-  frontendStartCmd: './start-all.sh   (frontend: cd frontend && npm run dev, port 3400)',
-  backendStartCmd: './start-all.sh   (agent: cd backend && uv run --env-file .env main.py, port 8650)',
+  frontendStartCmd: './start-all.sh   (frontend: cd frontend && npm run dev, port 3440)',
+  backendStartCmd: './start-all.sh   (agent: cd backend && uv run --env-file .env main.py, port 8790)',
 
   demoSuffix: '',
 

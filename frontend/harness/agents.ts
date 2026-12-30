@@ -2,13 +2,13 @@
 // The Code tab's own runtime (the showcase's src/app/api/copilotkit/route.ts) registers these names
 // on its shared agent server: `${AGENT_URL}/run` for the shared router, `${AGENT_URL}/<subpath>/run`
 // for the specialized ones. The same mapping is applied here. AGENT_URL is the Code-tab routes' own
-// override (frontend/.env.local: the showcase agent server on 8651; the doc's default 8000 is never used).
+// override (frontend/.env.local: the showcase agent server on 8791; the doc's default 8000 is never used).
 import { HttpAgent } from "@ag-ui/client";
 
-const AGENT_URL = process.env.AGENT_URL || "http://localhost:8651"; // CHANGED: harness default (doc: http://localhost:8000)
+const AGENT_URL = process.env.AGENT_URL || "http://localhost:8791"; // CHANGED: harness default (doc: http://localhost:8000)
 const showcase = (subpath = "") => new HttpAgent({ url: `${AGENT_URL}${subpath}/run` });
-const PAGES = "http://localhost:8652"; // ADDED: agents the guide pages' prose gives (backend/pages)
-const QUICKSTART = "http://localhost:8650/run"; // ADDED: the quickstart agent, for pages that show no agent at all
+const PAGES = "http://localhost:8792"; // ADDED: agents the guide pages' prose gives (backend/pages)
+const QUICKSTART = "http://localhost:8790/run"; // ADDED: the quickstart agent, for pages that show no agent at all
 
 export const harnessAgents: Record<string, HttpAgent> = {
   // Shared router (showcase sharedAgentNames)

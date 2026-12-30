@@ -9,7 +9,7 @@ import {
 } from "@copilotkit/runtime/v2";
 import { HttpAgent } from "@ag-ui/client";
 
-const agent = new HttpAgent({ url: "http://localhost:8650/run" }); // HARNESS: the quickstart agent (backend/main.py)
+const agent = new HttpAgent({ url: "http://localhost:8790/run" }); // HARNESS: the quickstart agent (backend/main.py)
 
 const runtime = new CopilotRuntime({
   agents: {

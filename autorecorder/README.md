@@ -23,7 +23,7 @@ Every service must be up first — the recorder refuses to start otherwise, beca
 a video of a dead page is worse than no video.
 
 ```bash
-bash ../start-all.sh      # agents 8650 (quickstart), 8651 (showcase), 8652 (page agents), Next.js 3400
+bash ../start-all.sh      # agents 8790 (quickstart), 8791 (showcase), 8792 (page agents), Next.js 3440
 ```
 
 Then:

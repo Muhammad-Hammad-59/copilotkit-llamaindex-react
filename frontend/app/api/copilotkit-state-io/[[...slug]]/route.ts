@@ -7,7 +7,7 @@ import { LlamaIndexAgent } from "@ag-ui/llamaindex";
 
 const runtime = new CopilotRuntime({
   agents: {
-    my_agent: new LlamaIndexAgent({ url: "http://localhost:8652/state-io/run" }), // CHANGED: backend/pages/state_io_agent.py (doc: http://localhost:8000/run)
+    my_agent: new LlamaIndexAgent({ url: "http://localhost:8792/state-io/run" }), // CHANGED: backend/pages/state_io_agent.py (doc: http://localhost:8000/run)
   },
 });
 

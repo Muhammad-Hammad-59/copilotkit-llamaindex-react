@@ -19,15 +19,15 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 ## This harness
 
 - Ports (never 3000 / 8000):
-  - **3400**: frontend (Next.js; Copilot Runtime at /api/copilotkit)
-  - **8650**: quickstart agent (backend/main.py; doc: 8000)
-  - **8651**: showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL)
-  - **8652**: page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering)
+  - **3440**: frontend (Next.js; Copilot Runtime at /api/copilotkit)
+  - **8790**: quickstart agent (backend/main.py; doc: 8000)
+  - **8791**: showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL)
+  - **8792**: page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Built from the openai-agents-python/react reference; the agent backend is Python LlamaIndex (`llama-index` + `llama-index-protocols-ag-ui`, FastAPI), started with `uv run`.
 - `backend/showcase/` is the CopilotKit showcase's `integrations/llamaindex/src` agents + `integrations/_shared` + `shared/python/tools`, copied verbatim (the Code tabs' source); the demo routes are its `src/app/demos`.
 - The doc's port 8000 is overridden in `main.py`, with `PORT` for the showcase server and with `AGENT_URL` for the Code-tab routes (QA-RULES §4).
-- Env: backend/.env OPENAI_API_KEY; frontend/.env.local AGENT_URL=http://localhost:8651, CPK_INTELLIGENCE_API_KEY, OPENAI_TRANSCRIPTION_API_KEY, MCP_SERVER_URL.
+- Env: backend/.env OPENAI_API_KEY; frontend/.env.local AGENT_URL=http://localhost:8791, CPK_INTELLIGENCE_API_KEY, OPENAI_TRANSCRIPTION_API_KEY, MCP_SERVER_URL.
 - Page statuses come from the team status doc (2-shared/team-doc), not probes.
 - `npm run dev` never type-checks: TS errors are build-only findings.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.

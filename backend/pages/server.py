@@ -1,7 +1,7 @@
-# ADDED: one FastAPI process for the agents the guide pages' own prose gives (port 8652). Each page's
+# ADDED: one FastAPI process for the agents the guide pages' own prose gives (port 8792). Each page's
 # agent.py is a standalone `get_ag_ui_workflow_router` router meant to replace the quickstart's
 # main.py on port 8000; here each router is mounted under its own prefix so they run side by side,
-# and the runtime reaches each at http://localhost:8652/<prefix>/run.
+# and the runtime reaches each at http://localhost:8792/<prefix>/run.
 #   /frontend-tools  frontend_tools_agent.py (Frontend Tools page)
 #   /state-io        state_io_agent.py (State Inputs and Outputs page)
 #   /shared-state    shared_state_agent.py (Shared State page)

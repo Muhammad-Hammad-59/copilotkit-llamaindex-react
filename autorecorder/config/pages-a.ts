@@ -1,7 +1,7 @@
 /**
  * Group A pages (chat basics, look and feel, threads, frontend tools) of
  * https://docs.copilotkit.ai/llamaindex. Spread into PAGES in pages.config.ts.
- * Agents: frontend/harness/agents.ts (showcase server 8651, page agents 8652, quickstart 8650).
+ * Agents: frontend/harness/agents.ts (showcase server 8791, page agents 8792, quickstart 8790).
  */
 export const PAGES_A = [
   {

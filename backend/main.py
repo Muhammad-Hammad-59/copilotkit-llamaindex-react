@@ -34,4 +34,4 @@ async def health_check():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="localhost", port=8650)  # CHANGED: harness port 8650 (doc: 8000; QA-RULES §4)
+    uvicorn.run(app, host="localhost", port=8790)  # CHANGED: harness port 8790 (doc: 8000; QA-RULES §4)

@@ -71,10 +71,10 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/react-ui`
 
 ## Minor notes
 
-- **#13** Quickstart: `main.py` hardcodes `port=8000` in `uvicorn.run` with no override (harness: 8650, marked `CHANGED`). The Next.js dev "N Issues" badge from `CopilotKitProvider`'s `Date.now()` is hidden (`devIndicators: false`, `HARNESS`).
+- **#13** Quickstart: `main.py` hardcodes `port=8000` in `uvicorn.run` with no override (harness: 8790, marked `CHANGED`). The Next.js dev "N Issues" badge from `CopilotKitProvider`'s `Date.now()` is hidden (`devIndicators: false`, `HARNESS`).
 - **#14** MCP Apps: the route's default `MCP_SERVER_URL` (`https://mcp.excalidraw.com`) redirects; the page's own `/mcp` URL is set through the doc's `MCP_SERVER_URL` override.
 - **#15** Theming: the team document notes the dark-mode script causes a Next.js hydration error, the map example uses invalid tile URLs, and the CSS-vs-theme priority example does not show which value wins.
 - **#16** Components as Tools shows the Frontend Tools `agent.py` (a `change_background` stub), not an agent for the page's chart components; the demo runs on the Code-tab agent (`gen_ui_tool_based_agent.py`).
 - **#17** The Code-tab agents (`src/agents/agent.py`, quoted on Tool Call Rendering, Shared State and Sub-agents) import modules no page shows: `tools`, `agents._openai_models`, `agents.hitl_in_chat_agent`, `_shared.*`, and the `agent_server.py` that mounts each router (harness: `backend/showcase/`, copied from the showcase).
 - **#18** Multi-Agent Flows: the only snippet is a provider with placeholders (`<copilot-runtime-url>`, `<the-name-of-the-agent>`); harness fills in the quickstart's values and adds a chat.
-- **#19** State Inputs and Outputs: `YourMainContent` is called "a pseudo React component" and never mounted, and the page's `agent.py` replaces the quickstart's `main.py` (harness: own route `/api/copilotkit-state-io`, page agent on 8652).
+- **#19** State Inputs and Outputs: `YourMainContent` is called "a pseudo React component" and never mounted, and the page's `agent.py` replaces the quickstart's `main.py` (harness: own route `/api/copilotkit-state-io`, page agent on 8792).

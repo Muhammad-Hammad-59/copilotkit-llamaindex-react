@@ -1,5 +1,5 @@
 # Doc: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution, the complete agent.py, verbatim.
-# Run through server.py (port 8652, /state-io); its own __main__ block (port 8000) is not used.
+# Run through server.py (port 8792, /state-io); its own __main__ block (port 8000) is not used.
 from typing import Annotated, List
 from fastapi import FastAPI
 from llama_index.llms.openai import OpenAI

@@ -1,6 +1,6 @@
 /**
  * Group C pages (shared state, HITL, WebMCP, LlamaIndex agent capabilities, sub-agents) of
- * https://docs.copilotkit.ai/llamaindex. Agents: frontend/harness/agents.ts, backend/pages (8652).
+ * https://docs.copilotkit.ai/llamaindex. Agents: frontend/harness/agents.ts, backend/pages (8792).
  */
 export const PAGES_C = [
   {

@@ -1,6 +1,6 @@
 /**
  * Group B pages (generative UI) of https://docs.copilotkit.ai/llamaindex.
- * Agents: the showcase server (backend/showcase, 8651) through the Code-tab runtime routes.
+ * Agents: the showcase server (backend/showcase, 8791) through the Code-tab runtime routes.
  */
 export const PAGES_B = [
   {

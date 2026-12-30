@@ -8,7 +8,7 @@ import { harnessAgents } from "../../../../harness/agents"; // ADDED: guide-page
 
 const runtime = new CopilotRuntime({
   agents: {
-    my_agent: new LlamaIndexAgent({ url: "http://localhost:8650/run" }), // CHANGED: harness port 8650 (doc: http://localhost:8000/run, no override given)
+    my_agent: new LlamaIndexAgent({ url: "http://localhost:8790/run" }), // CHANGED: harness port 8790 (doc: http://localhost:8000/run, no override given)
     ...harnessAgents, // ADDED: guide-page agents (harness/agents.ts)
   },
   // [!code highlight:9]

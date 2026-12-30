@@ -6,10 +6,10 @@ QA harness for https://docs.copilotkit.ai/llamaindex. Every reachable doc page h
 
 ```
 backend/            LlamaIndex agents over AG-UI (FastAPI, uv)
-  main.py           quickstart agent, port 8650 (doc: 8000)
-  showcase/         Code-tab agents: the CopilotKit showcase's integrations/llamaindex agents, verbatim (port 8651)
-  pages/            agents the guide pages' own prose gives (port 8652: /frontend-tools, /state-io, /shared-state, /tool-rendering)
-frontend/           Next.js app (3400), one route per doc page; Copilot Runtime at /api/copilotkit*
+  main.py           quickstart agent, port 8790 (doc: 8000)
+  showcase/         Code-tab agents: the CopilotKit showcase's integrations/llamaindex agents, verbatim (port 8791)
+  pages/            agents the guide pages' own prose gives (port 8792: /frontend-tools, /state-io, /shared-state, /tool-rendering)
+frontend/           Next.js app (3440), one route per doc page; Copilot Runtime at /api/copilotkit*
   harness/agents.ts agent names the guide pages use but no doc step registers
 autorecorder/       clip recorder (config/pages*.ts, actions/); films only ✅ pages
 doc-snapshot/       docs snapshot used by the drift check
@@ -19,6 +19,6 @@ start-all.sh        starts every server on the harness ports (never 3000 / 8000)
 
 ## Run
 
-1. `backend/.env`: `OPENAI_API_KEY=...`; `frontend/.env.local`: `AGENT_URL=http://localhost:8651` plus the keys in `.env.example`.
+1. `backend/.env`: `OPENAI_API_KEY=...`; `frontend/.env.local`: `AGENT_URL=http://localhost:8791` plus the keys in `.env.example`.
 2. `cd backend && uv sync`, `cd frontend && npm install`, then `bash start-all.sh`.
-3. Open http://localhost:3400 (quickstart) or http://localhost:3400/<route>.
+3. Open http://localhost:3440 (quickstart) or http://localhost:3440/<route>.
