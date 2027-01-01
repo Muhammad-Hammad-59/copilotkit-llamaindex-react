@@ -254,7 +254,19 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
   await sleep(400);
   if (!(await input.inputValue().catch(() => config.prompt)).trim()) await input.fill(config.prompt);
   const sentAt = Date.now();
-  await page.keyboard.press('Enter');
+  // Enter is ignored while the chat is still connecting to its runtime (the prompt stays in the
+  // box): press it again, the way a person would, until the box clears.
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press('Enter');
+    let cleared = false;
+    for (let t = 0; t < 25 && !cleared; t++) {
+      cleared = !(await input.inputValue().catch(() => '')).trim();
+      if (!cleared) await sleep(100);
+    }
+    if (cleared) break;
+    await input.focus().catch(() => {});
+  }
+  let failed = false;
   const errored = await Promise.race([
     errorBanner(page).waitFor({ state: 'visible', timeout: 180000 }).then(() => true),
     waitForAgentResponseCompletion(page, 2500, before).then(() => false),
@@ -274,6 +286,7 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
       return null; // run over, nothing rendered: the reply checkpoint fails below
     }),
   ]).catch((e) => {
+    failed = true;
     ctx.fail(`No reply after a keyboard send: ${String(e).slice(0, 160)}`);
     return null;
   });
@@ -283,6 +296,11 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
     void checkpoint('error', 'run error details visible', bannerText(page));
     ctx.fail('The run failed with an error banner (see the details shown in the clip).');
     return;
+  }
+  // null = the run ended and the screen stayed still with no reply. Without this the take passed on an
+  // empty chat (the checkpoint below only logs).
+  if (errored === null && !failed && !(await lastReply(page)()) && !(await frameShown(page))) {
+    ctx.fail('The agent run ended but no reply is on screen.');
   }
   // A reply is either assistant text or a new generative-UI surface; record both.
   void checkpoint('reply', 'agent reply rendered', lastReply(page), { ok: (seen) => errored === false || seen !== null });
@@ -338,6 +356,32 @@ async function frameShown(page: Page): Promise<string | null> {
   }).catch(() => null);
 }
 export const runKeyboardSendAction: PageActionHandler = keyboardSend;
+
+/**
+ * Human in the Loop: prompt, wait for an enabled time slot in the book_call card, click it the way a
+ * person would, then wait for the agent's follow-up reply, so the take covers the whole process.
+ */
+const SLOT = /^(Tomorrow 10:00 AM|Tomorrow 2:00 PM|Monday 9:00 AM|Monday 3:30 PM)$/;
+const pickSlot: PageActionHandler = async (page, config, _root, ctx) => {
+  await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  // The card's buttons stay disabled until the tool call reaches "executing".
+  const slot = page.getByRole('button', { name: SLOT, disabled: false }).first();
+  const shown = await slot.waitFor({ state: 'visible', timeout: 120000 }).then(() => true).catch(() => false);
+  void checkpoint('ui', 'clickable time slot in the book_call card', () => probeText(slot));
+  if (!shown) {
+    ctx.fail('No clickable time slot appeared after the prompt.');
+    return;
+  }
+  await sleep(2500);
+  const before = await page.locator(SELECTORS.assistantMessage).count();
+  mark('click', 'time slot');
+  await glideClick(page, slot);
+  const err = await waitForAgentResponseCompletion(page, 2500, before).then(() => null).catch((e) => String(e));
+  void checkpoint('reply', 'agent reply after picking a time', lastReply(page));
+  if (err) ctx.fail(`No agent reply after picking a time: ${err.slice(0, 300)}`);
+  await sleep(2500);
+};
+export const runPickSlotAction: PageActionHandler = pickSlot;
 // ---------------------------------------------------------------------------------------------
 // Scripted takes: pages whose feature only shows after an interaction (change a setting, attach a
 // file, toggle state) or whose doc page must be shown failing before the harness route.

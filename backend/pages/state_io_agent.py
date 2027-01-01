@@ -1,4 +1,4 @@
-# Doc: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution, the complete agent.py, verbatim.
+# Doc: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution, the complete agent.py, verbatim except the CHANGED model line.
 # Run through server.py (port 8792, /state-io); its own __main__ block (port 8000) is not used.
 from typing import Annotated, List
 from fastapi import FastAPI
@@ -57,7 +57,7 @@ async def addResource(
     return f"Resource added: {resource}"
 
 # Initialize the LLM
-llm = OpenAI(model="gpt-6-luna")
+llm = OpenAI(model="gpt-6-luna", additional_kwargs={"reasoning_effort": "none"})  # CHANGED: doc has no reasoning_effort; OpenAI 400 with tools (FINDINGS.md #20)
 
 # Create the AG-UI workflow router
 agentic_chat_router = get_ag_ui_workflow_router(

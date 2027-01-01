@@ -1,5 +1,5 @@
 # Doc: shared-state ("Reading agent state", steps 1 and 2: src/agents/shared_state_read_write_agent.py).
-# The page's two blocks, verbatim. The page shows the router first and set_notes second; set_notes
+# The page's two blocks, verbatim except the CHANGED model line. The page shows the router first and set_notes second; set_notes
 # has to exist before the router uses it, so the blocks are joined in that order.
 from typing import Annotated, Any  # ADDED: used by set_notes, never imported on the page
 
@@ -50,7 +50,7 @@ async def set_notes(
 
 
 shared_state_read_write_router = get_ag_ui_workflow_router(
-    llm=OpenAI(model="gpt-6-luna"),
+    llm=OpenAI(model="gpt-6-luna", additional_kwargs={"reasoning_effort": "none"}),  # CHANGED: doc has no reasoning_effort; OpenAI 400 with tools (FINDINGS.md #20)
     frontend_tools=[],
     backend_tools=[set_notes],
     system_prompt=SYSTEM_PROMPT,

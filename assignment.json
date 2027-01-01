@@ -271,7 +271,8 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [
-        16
+        16,
+        20
       ],
       "notes": [
         "Status from the team QA status document (React column)."
@@ -305,7 +306,8 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [
-        17
+        17,
+        20
       ],
       "notes": [
         "Status from the team QA status document (React column)."
@@ -584,7 +586,8 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [
-        17
+        17,
+        20
       ],
       "notes": [
         "Status from the team QA status document (React column)."
@@ -682,7 +685,8 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [
-        19
+        19,
+        20
       ],
       "notes": [
         "Status from the team QA status document (React column)."

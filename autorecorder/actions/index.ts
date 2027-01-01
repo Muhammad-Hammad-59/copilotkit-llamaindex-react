@@ -15,6 +15,7 @@ import {
     runHeadlessThreadsAction,
   runKeyboardSendAction,
   runOpenGenUiAction,
+  runPickSlotAction,
   runPromptOrError,
   runRenderingInAppAction,
   runThreadsDrawerAction,
@@ -49,6 +50,7 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-transports': runKeyboardSendAction,
   'open-generative-ui': runOpenGenUiAction,
   'programmatic-control': runAgentTriggerAction,
+  'human-in-the-loop': runPickSlotAction, // picks a time slot, then waits for the agent's follow-up
   'state-io': runStateIoAction, // the page's own input + "Ask Question" button (no chat)
   'mcp-apps': runPromptOrError,
   'tool-based': runPromptOrError,
