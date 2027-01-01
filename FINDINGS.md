@@ -1,6 +1,6 @@
 # Findings: CopilotKit docs, LlamaIndex + React
 
-Open doc defects for https://docs.copilotkit.ai/llamaindex (React pages), found by following each page verbatim in this harness. Page statuses come from the team QA status document (Flow A2); no probe has been run.
+Open doc defects for https://docs.copilotkit.ai/llamaindex (React pages), found by following each page verbatim in this harness. Page statuses come from the team QA status document (Flow A2), except #21 to #25, set from the CI probe of 2027-01-01.
 
 Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/react-ui` 1.92.0 (npm latest), `@ag-ui/client` 1.0.5, `@ag-ui/llamaindex` 0.3.1, Next.js 16.4.5, React 19.3.0 · `llama-index` 0.14.26, `llama-index-protocols-ag-ui` 0.7.0, `llama-index-llms-openai` 0.9.1, `llama-index-llms-openai-like` 0.9.0, FastAPI 0.166.0 · Python 3.13 (uv), Node 20+ · Microsoft Windows 10 Home · docs snapshot 2026-12-10. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
@@ -68,6 +68,38 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/react-ui`
 **#12** Only a LangGraph implementation of the governed action is given; there is no LlamaIndex agent for it.
 - **Doc:** the page's only agent (`agent.py`) uses `from langchain_core.tools import tool` and `from langgraph.types import interrupt`, and calls `deliver_email`, which is never defined (`backend/pages/governed_actions_agent.py`, kept verbatim, not run).
 - **Result (team status document):** ❌ "Issue". Not filmed.
+
+### [A2UI](https://docs.copilotkit.ai/llamaindex/generative-ui/a2ui)
+
+**#21** The dashboard ends in a render error.
+- **Error:** `A2UI render error: Validation failed for component 'Column' (root): root: Unrecognized key(s) in object: 'gap'`
+- **Cause:** the model adds a `gap` prop that the strict `Row` / `Column` schemas reject. Related to #9.
+- **Result:** ❌ both probe runs failed. Not filmed.
+
+### [Open Generative UI](https://docs.copilotkit.ai/llamaindex/generative-ui/open-generative-ui)
+
+**#22** The generated UI renders, then the run fails and the agent never replies.
+- **Error:** `400 - Invalid parameter: messages with role 'tool' must be a response to a preceeding message with 'tool_calls'.`
+- **Cause:** the follow-up request sends the tool result without the assistant's tool call (`_fix_tool_messages_copy` in the Code-tab agents' `_request_tools.py`).
+- **Result:** ❌ both probe runs failed. Not filmed.
+
+### [HITL Overview](https://docs.copilotkit.ai/llamaindex/human-in-the-loop)
+
+**#23** The agent never replies after the user picks a time.
+- **Error:** the same 400 as #22, once the card shows "Booked for …" (`_fix_tool_messages` in `hitl_in_chat_agent.py`).
+- **Result:** ❌ both probe runs failed. Not filmed.
+
+### [Components as Tools](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based)
+
+**#24** The chart has no data and the card repeats.
+- **Cause:** `llama-index-protocols-ag-ui` declares every frontend tool parameter to the model as a string, so the chart's `data` array is requested as text and `PieChart` shows "No data available". The tool result goes back as a user message, and the agent calls the chart again.
+- **Result:** ❌ one prompt gave several empty cards (6 agent runs). Not filmed.
+
+### [Slots (Subcomponents)](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots)
+
+**#25** The page's own suggestion "Write a short sonnet about AI." gets an empty assistant message.
+- **Likely cause (not confirmed):** the Code-tab agent has frontend tools such as `show_card` that this page never registers; if the model calls one, the run ends with nothing to show.
+- **Result:** ❌ both probe runs ended with no reply and no error. Not filmed.
 
 ## Minor notes
 

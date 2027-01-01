@@ -118,10 +118,10 @@
       "child": true,
       "docPath": "custom-look-and-feel/slots",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [25],
       "notes": [
-        "Status from the team QA status document (React column)."
+        "Issue: the agent's reply is empty for the page's own suggested prompt (CI probe 2027-01-01, both runs).", "Status from the team QA status document (React column)."
       ],
       "links": []
     },
@@ -287,12 +287,12 @@
       "child": true,
       "docPath": "generative-ui/tool-based",
       "reachable": "sidebar",
-      "status": "✅",
+      "status": "❌",
       "findings": [
-        16
+        16, 24
       ],
       "notes": [
-        "Status from the team QA status document (React column)."
+        "Issue: the chart shows \"No data available\" and the card repeats; the adapter declares the data array as a string (CI probe 2027-01-01).", "Status from the team QA status document (React column)."
       ],
       "links": []
     },
@@ -475,10 +475,10 @@
       "child": true,
       "docPath": "generative-ui/a2ui",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [21],
       "notes": [
-        "Not in the team QA status document; status from the owner (2026-12-10)."
+        "Issue: the dashboard ends in an A2UI render error: the model adds a `gap` prop the schema rejects (CI probe 2027-01-01, both runs).", "Not in the team QA status document; status from the owner (2026-12-10)."
       ],
       "links": []
     },
@@ -569,10 +569,10 @@
       "child": true,
       "docPath": "generative-ui/open-generative-ui",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [22],
       "notes": [
-        "Status from the team QA status document (React column)."
+        "Issue: the generated UI renders, then the run fails with an OpenAI 400 and the agent never replies (CI probe 2027-01-01, both runs).", "Status from the team QA status document (React column)."
       ],
       "links": []
     },
@@ -589,7 +589,7 @@
         17,
         20
       ],
-      "notes": [
+      "unpredictable": [{"date": "2027-01-01", "result": "probe run 1 showed nothing, run 2 passed"}], "notes": [
         "Status from the team QA status document (React column)."
       ],
       "links": []
@@ -636,10 +636,10 @@
       "child": true,
       "docPath": "human-in-the-loop",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [23],
       "notes": [
-        "Status from the team QA status document (React column)."
+        "Issue: after a time is picked the run fails with an OpenAI 400 and the agent never replies (CI probe 2027-01-01, both runs).", "Status from the team QA status document (React column)."
       ],
       "links": []
     },
